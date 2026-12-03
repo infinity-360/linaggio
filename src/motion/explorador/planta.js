@@ -29,7 +29,7 @@ export function criaPlanta(raiz, { movel, onComodo }) {
   cena.style.height = `${CORTE[1]}px`;
 
   let hotspots = null;
-  const carregaHotspots = fetch('/img/hotspots.json').then((r) => r.json()).then((j) => (hotspots = j)).catch(() => (hotspots = {}));
+  const carregaHotspots = fetch('img/hotspots.json').then((r) => r.json()).then((j) => (hotspots = j)).catch(() => (hotspots = {}));
   const FOCO = new Proxy({}, { get: (_, tip) => hotspots?.foco?.[tip] ?? FOCO_ARBO[tip] ?? { x0: 0.08, y0: 0.15, x1: 0.72, y1: 0.85 } });
 
   let t = { x: 0, y: 0, s: 1 };

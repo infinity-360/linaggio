@@ -21,8 +21,8 @@
   "terraco": true
  },
  "video": {
-  "ida": "/video/cobertura-ida.mp4",
-  "volta": "/video/cobertura-volta.mp4"
+  "ida": "video/cobertura-ida.mp4",
+  "volta": "video/cobertura-volta.mp4"
  },
  "placa": {
   "regiao": [
@@ -33,7 +33,7 @@
   ],
   "niveis": {
    "2": {
-    "arquivo": "/img/placa/2x-{passe}-{i}.webp",
+    "arquivo": "img/placa/2x-{passe}-{i}.webp",
     "faixas": [
      {
       "x0": 1030,
@@ -63,7 +63,7 @@
     ]
    },
    "4": {
-    "arquivo": "/img/placa/4x-{passe}-{i}.webp",
+    "arquivo": "img/placa/4x-{passe}-{i}.webp",
     "faixas": [
      {
       "x0": 1030,
@@ -93,7 +93,7 @@
     ]
    },
    "8": {
-    "arquivo": "/img/placa/8x-{passe}-{i}.webp",
+    "arquivo": "img/placa/8x-{passe}-{i}.webp",
     "faixas": [
      {
       "x0": 1030,
@@ -131,7 +131,7 @@
    1550,
    1320
   ],
-  "base": "/img/hero/torre-base.webp",
-  "acesa": "/img/hero/torre-acesa.webp"
+  "base": "img/hero/torre-base.webp",
+  "acesa": "img/hero/torre-acesa.webp"
  }
 }

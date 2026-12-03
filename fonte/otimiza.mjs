@@ -67,11 +67,11 @@ if (existe(`${RENDER}placa/regiao.json`)) {
         feitos.push(`img/hero/torre-${passe}.webp`);
       }
     }
-    niveis[n] = { arquivo: `/img/placa/${n}x-{passe}-{i}.webp`, faixas };
+    niveis[n] = { arquivo: `img/placa/${n}x-{passe}-{i}.webp`, faixas };
   }
   if (Object.keys(niveis).length) {
     assets.placa = { regiao, niveis };
-    if (niveis[2]) assets.torre = { regiao, base: '/img/hero/torre-base.webp', acesa: '/img/hero/torre-acesa.webp' };
+    if (niveis[2]) assets.torre = { regiao, base: 'img/hero/torre-base.webp', acesa: 'img/hero/torre-acesa.webp' };
   }
 }
 
@@ -106,7 +106,7 @@ if (fach) for (const w of [1920, 960]) await webp(fach, `${IMG}predio/fachada-${
 
 // ---------- clipe ----------
 for (const k of ['ida', 'volta']) {
-  if (existe(`${PUBLIC}video/cobertura-${k}.mp4`)) (assets.video ??= {})[k] = `/video/cobertura-${k}.mp4`;
+  if (existe(`${PUBLIC}video/cobertura-${k}.mp4`)) (assets.video ??= {})[k] = `video/cobertura-${k}.mp4`;
 }
 
 fs.writeFileSync(assetsArq, JSON.stringify(assets, null, 1));

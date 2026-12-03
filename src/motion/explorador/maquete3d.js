@@ -139,7 +139,7 @@ function materialVidro() {
   });
 }
 
-export function criaMaquete({ palco, canvas, movel, base = '/modelos' }) {
+export function criaMaquete({ palco, canvas, movel, base = 'modelos' }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = SRGBColorSpace;

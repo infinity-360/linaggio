@@ -24,7 +24,7 @@ export function criaGaleria(raiz, { reduzido }) {
 
   // as fotos saem do otimiza.mjs em 1672 e 960 de largura (o tamanho das fontes; nunca ampliadas)
   const largura = () => (palco.clientWidth * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960);
-  const src = (tip, c) => `/img/${tip}/${c}-${largura()}.webp`;
+  const src = (tip, c) => `img/${tip}/${c}-${largura()}.webp`;
   const rotulo = (c) => TIPOLOGIAS[tipologia].comodos.find(([id]) => id === c)?.[1] ?? c;
 
   function precarrega(tip) {

@@ -114,7 +114,7 @@ export function explorador({ lenis, reduzido }) {
       v.load();
     }
   }
-  fetch('/img/assets.json')
+  fetch('img/assets.json')
     .then((r) => r.json())
     .then((j) => {
       assets = j;
@@ -444,7 +444,7 @@ export function explorador({ lenis, reduzido }) {
     const preenchida = planta.preenche(andar);
     if (reduzido) await preenchida;
     const tipo = ANDARES[andar].tipologia;
-    new Image().src = `/img/${tipo}/${TIPOLOGIAS[tipo].comodos[0][0]}-${W() * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960}.webp`;
+    new Image().src = `img/${tipo}/${TIPOLOGIAS[tipo].comodos[0][0]}-${W() * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960}.webp`;
     if (reduzido) await fadeIda();
     else {
       let foi = false;

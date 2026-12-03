@@ -44,7 +44,7 @@ export const TIPOLOGIAS = {
       ['Clube', 'lazer completo'],
     ],
     // planta e fotos ainda são as da demo [preencher: implantação do lote e fotos do Linaggio]
-    corte: { img: '/img/tipo/corte', fundo: '#03070d' },
+    corte: { img: 'img/tipo/corte', fundo: '#03070d' },
     comodos: [
       ['living', 'Living e jantar'],
       ['cozinha', 'Cozinha'],
@@ -66,7 +66,7 @@ export const TIPOLOGIAS = {
       ['15 m', 'frente mínima'],
       ['Clube', 'lazer completo'],
     ],
-    corte: { img: '/img/cobertura/corte', fundo: '#0d141c' },
+    corte: { img: 'img/cobertura/corte', fundo: '#0d141c' },
     comodos: [
       ['living', 'Living de canto'],
       ['terraco', 'Terraço e piscina'],

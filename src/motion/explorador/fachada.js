@@ -142,8 +142,8 @@ export function criaFachada(raiz, { movel }) {
 
   // ---------- carga ----------
   const pronta = (async () => {
-    info = await fetch('/img/hero/andares.json').then((r) => r.json());
-    base.src = `/img/hero/base-${RW}.webp`;
+    info = await fetch('img/hero/andares.json').then((r) => r.json());
+    base.src = `img/hero/base-${RW}.webp`;
     base.width = RW;
     base.height = RH;
     await base.decode();
@@ -151,7 +151,7 @@ export function criaFachada(raiz, { movel }) {
   })();
 
   const mascaras = pronta.then(async () => {
-    const [acesa, ids] = await Promise.all([carregaBitmap(`/img/hero/acesa-${RW}.webp`), carregaBitmap(`/img/hero/ids-${RW}.png`, true)]);
+    const [acesa, ids] = await Promise.all([carregaBitmap(`img/hero/acesa-${RW}.webp`), carregaBitmap(`img/hero/ids-${RW}.png`, true)]);
     const c = document.createElement('canvas');
     c.width = RW;
     c.height = RH;
