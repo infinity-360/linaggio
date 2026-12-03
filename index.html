@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Linaggio Home Club · Apucarana, PR</title>
+    <meta name="description" content="Linaggio Home Club: condomínio horizontal fechado em Apucarana (PR), da Chamorro &amp; Cabral. Lotes de 375 m² e de 450 a 630 m², frente mínima de 15 m, piscina aquecida coberta, sauna e academia." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="fetch" href="/img/hero/andares.json" crossorigin />
+  </head>
+  <body>
+    <div class="abertura" aria-hidden="true">
+      <p class="abertura__marca">Linaggio</p>
+      <span class="abertura__linha"><i></i></span>
+    </div>
+
+    <header class="nav">
+      <a class="nav__pilula nav__pilula--marca vidro" href="#explorador" aria-label="Linaggio, início">
+        <span class="logo">Linaggio</span>
+        <span class="nav__local">Home Club · Apucarana</span>
+      </a>
+      <div class="nav__pilula nav__pilula--links vidro">
+        <nav class="nav__links" aria-label="Seções">
+          <a href="#sobre">Empreendimento</a>
+          <a href="#lotes">Lotes</a>
+          <a href="#lazer">Home Club</a>
+        </nav>
+        <a class="botao botao--creme nav__cta" href="#contato">Agendar visita</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · Explorador: fachada → planta → galeria, no mesmo palco -->
+      <section class="explorador" id="explorador" data-estado="fachada" aria-label="Explorador dos lotes">
+        <div class="palco">
+          <div class="fachada">
+            <div class="fachada__cena">
+              <img class="fachada__base" alt="Imagem provisória da demo, a ser trocada pela vista aérea do Linaggio Home Club" draggable="false" />
+              <div class="fachada__andares"></div>
+            </div>
+            <!-- o zoom do clique no lote é pintado aqui, com a placa da torre em alta (zoom.js) -->
+            <canvas class="fachada__zoom" aria-hidden="true"></canvas>
+            <div class="fachada__veu" aria-hidden="true"></div>
+            <svg class="fio" aria-hidden="true"><path class="fio__linha" /><circle class="fio__ponto" r="3" /></svg>
+            <div class="card-andar" aria-live="polite">
+              <div class="card-andar__topo">
+                <span class="rotulo">Lote</span>
+                <span class="selo"><i></i><b></b></span>
+              </div>
+              <p class="card-andar__num"></p>
+              <p class="card-andar__tipo"></p>
+              <p class="card-andar__preco"></p>
+              <button class="card-andar__ver" type="button">Ver o lote <span aria-hidden="true">→</span></button>
+              <p class="card-andar__dica">Clique para ver o lote</p>
+            </div>
+            <div class="fachada__texto">
+              <p class="rotulo">Lançamento · Apucarana · PR</p>
+              <h1>Lotes amplos, <em>um clube</em> perto de casa.</h1>
+            </div>
+            <p class="fachada__dica"><i></i><span class="so-mouse">Passe o mouse num lote</span><span class="so-toque">Clique em um lote</span></p>
+            <p class="fachada__pe">Condomínio fechado <span aria-hidden="true">·</span> Role para conhecer <span aria-hidden="true">↓</span></p>
+            <div class="fachada__numeros" aria-hidden="true"></div>
+            <ol class="fachada__lista" aria-label="Lotes"></ol>
+          </div>
+
+          <video class="clipe" muted playsinline preload="none" aria-hidden="true"></video>
+
+          <div class="planta" aria-hidden="true">
+            <canvas class="planta__maquete" aria-hidden="true"></canvas>
+            <div class="planta__vista">
+              <div class="planta__zoom">
+                <div class="planta__cena">
+                  <img class="planta__corte" alt="" draggable="false" />
+                  <div class="planta__pontos"></div>
+                </div>
+              </div>
+            </div>
+            <aside class="planta__card" data-lenis-prevent>
+              <p class="rotulo planta__andar"></p>
+              <h2 class="planta__nome" tabindex="-1"></h2>
+              <dl class="planta__numeros"></dl>
+              <p class="planta__preco"></p>
+              <p class="planta__texto"></p>
+              <ul class="planta__comodos"></ul>
+              <div class="planta__acoes">
+                <button class="botao botao--creme" type="button" data-acao="fotos">Ver fotos</button>
+                <button class="botao botao--fio" type="button" data-acao="fachada">Voltar aos lotes</button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="galeria" aria-hidden="true">
+            <div class="galeria__fotos">
+              <img class="galeria__foto" alt="" draggable="false" />
+              <img class="galeria__foto" alt="" draggable="false" />
+            </div>
+            <div class="galeria__veu" aria-hidden="true"></div>
+            <div class="galeria__legenda">
+              <p class="rotulo galeria__onde"></p>
+              <h2 class="galeria__nome"></h2>
+              <button class="botao botao--escuro galeria__voltar" type="button"><span aria-hidden="true">←</span> Voltar ao lote</button>
+            </div>
+            <div class="galeria__abas" role="tablist" aria-label="Ambientes"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · O empreendimento: a frase -->
+      <section class="sobre" id="sobre">
+        <p class="selo-secao" data-revela="y:20,dur:0.6">O empreendimento</p>
+        <h2 data-revela="y:40,dur:0.8,atraso:0.1">
+          Um condomínio horizontal fechado em Apucarana, com <em>lotes amplos</em> e um clube <em>perto de casa.</em> Onde viver tem propósito.
+        </h2>
+      </section>
+
+      <!-- 3 · A fachada em destaque -->
+      <section class="destaque" id="predio">
+        <figure class="destaque__quadro" data-revela="y:60,dur:0.9">
+          <img src="/img/predio/fachada-1920.webp" srcset="/img/predio/fachada-960.webp 960w, /img/predio/fachada-1920.webp 1920w" sizes="(max-width: 1240px) 100vw, 1160px" alt="Imagem provisória da demo, a ser trocada pela portaria do Linaggio" width="1920" height="1080" loading="lazy" />
+          <figcaption class="destaque__pe">
+            <div class="vidro destaque__nota">
+              <p class="selo-secao">O projeto</p>
+              <p>Arquitetura, paisagem e infraestrutura desenhadas juntas, a partir da leitura do terreno. Os acessos e as áreas comuns ficam claros, e o lazer se distribui pelo condomínio sem tirar o sossego das casas.</p>
+            </div>
+            <a class="botao botao--vidro" href="#explorador">Explorar os lotes</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 4 · Os lotes de 375 m² -->
+      <section class="residencia" id="lotes">
+        <header class="residencia__topo">
+          <h2 data-revela="y:40,dur:0.8">Lotes de <em>375 m²</em></h2>
+          <p class="selo-secao" data-revela="y:20,dur:0.6,atraso:0.1">Frente mínima de 15 m</p>
+        </header>
+        <div class="residencia__grade">
+          <figure class="residencia__foto" data-revela="x:-40,dur:0.8,atraso:0.1">
+            <img src="/img/tipo/living-1672.webp" srcset="/img/tipo/living-960.webp 960w, /img/tipo/living-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Imagem provisória da demo, a ser trocada por uma imagem do Linaggio" width="1672" height="941" loading="lazy" />
+          </figure>
+          <div class="residencia__texto" data-revela="x:40,dur:0.8,atraso:0.2">
+            <div>
+              <p class="selo-secao">O lote</p>
+              <p>Cada família tem as suas prioridades, e o projeto da casa deve acompanhar essas escolhas. São 375 m² com frente mínima de 15 metros: espaço para planejar os ambientes e integrar as áreas internas e externas.</p>
+            </div>
+            <hr />
+            <div>
+              <p class="selo-secao">O condomínio</p>
+              <p>Condomínio horizontal fechado, com ambientes de convivência, opções de esporte e lazer e uma proposta residencial que valoriza o conforto e a liberdade.</p>
+            </div>
+            <dl class="residencia__nums">
+              <div><dd>375 m²</dd><dt>área do lote</dt></div>
+              <div><dd>15 m</dd><dt>frente mínima</dt></div>
+              <div><dd>[preencher]</dd><dt>lotes deste tamanho</dt></div>
+            </dl>
+            <div class="residencia__pe">
+              <button class="botao botao--musgo" type="button" data-explorar="14">Ver o lote</button>
+              <span><b>Sob consulta</b></span>
+            </div>
+          </div>
+        </div>
+        <ul class="residencia__ambientes">
+          <li data-revela="y:50,dur:0.8">
+            <figure><img src="/img/tipo/cozinha-960.webp" alt="Imagem provisória da demo" width="960" height="540" loading="lazy" /></figure>
+            <p>Piscina aquecida coberta</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="/img/tipo/suite_master-960.webp" alt="Imagem provisória da demo" width="960" height="540" loading="lazy" /></figure>
+            <p>Sauna</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.3">
+            <figure><img src="/img/tipo/varanda-960.webp" alt="Imagem provisória da demo" width="960" height="540" loading="lazy" /></figure>
+            <p>Espaço fitness</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5 · Os lotes amplos -->
+      <section class="residencia residencia--invertida" id="amplos">
+        <header class="residencia__topo">
+          <h2 data-revela="y:40,dur:0.8">Lotes <em>amplos</em></h2>
+          <p class="selo-secao" data-revela="y:20,dur:0.6,atraso:0.1">De 450 a 630 m²</p>
+        </header>
+        <div class="residencia__grade">
+          <figure class="residencia__foto" data-revela="x:40,dur:0.8,atraso:0.1">
+            <img src="/img/cobertura/terraco-1672.webp" srcset="/img/cobertura/terraco-960.webp 960w, /img/cobertura/terraco-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Imagem provisória da demo, a ser trocada por uma imagem do Linaggio" width="1672" height="941" loading="lazy" />
+          </figure>
+          <div class="residencia__texto" data-revela="x:-40,dur:0.8,atraso:0.2">
+            <div>
+              <p class="selo-secao">Mais espaço</p>
+              <p>Lotes de 450 a 630 m², também com frente mínima de 15 metros, para uma casa térrea ampla, um jardim maior ou um lazer privativo.</p>
+            </div>
+            <hr />
+            <div>
+              <p class="selo-secao">Uma nova etapa</p>
+              <p>Um empreendimento da Chamorro &amp; Cabral, pensado para quem deseja construir uma nova etapa da vida em Apucarana.</p>
+            </div>
+            <dl class="residencia__nums">
+              <div><dd>450–630 m²</dd><dt>área do lote</dt></div>
+              <div><dd>15 m</dd><dt>frente mínima</dt></div>
+              <div><dd>[preencher]</dd><dt>lotes deste tamanho</dt></div>
+            </dl>
+            <div class="residencia__pe">
+              <button class="botao botao--musgo" type="button" data-explorar="19">Ver o lote</button>
+              <span><b>Sob consulta</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · O Home Club -->
+      <section class="lazer" id="lazer">
+        <header class="lazer__topo" data-revela="y:30,dur:0.7">
+          <h2>O Home Club</h2>
+          <p class="selo-secao">Lazer do condomínio</p>
+        </header>
+        <div class="lazer__grade">
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8">
+            <figure><img src="/img/lazer/lobby-960.webp" srcset="/img/lazer/lobby-960.webp 960w, /img/lazer/lobby-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Imagem provisória da demo, a ser trocada pela piscina coberta do Linaggio" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Bem-estar</p>
+              <h3>Piscina aquecida coberta e sauna</h3>
+              <p>Um ambiente dedicado ao descanso, em qualquer estação. Mais possibilidades para aproveitar o seu tempo, perto de casa.</p>
+            </div>
+          </article>
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="/img/lazer/terraco-960.webp" srcset="/img/lazer/terraco-960.webp 960w, /img/lazer/terraco-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Imagem provisória da demo, a ser trocada pelo espaço fitness do Linaggio" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Esporte</p>
+              <h3>Espaço fitness e esportes</h3>
+              <p>Academia planejada para os moradores e opções de esporte e lazer para diferentes estilos de vida, sem sair do condomínio.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7 · Informações do empreendimento -->
+      <section class="ficha" id="ficha">
+        <h2 data-revela="y:40,dur:0.8">O empreendimento <em>em números</em></h2>
+        <ul class="ficha__numeros">
+          <li data-revela="y:20,dur:0.6"><b>375 m²</b><span>lotes a partir de</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.08"><b>630 m²</b><span>maiores lotes</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.16"><b>15 m</b><span>frente mínima</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.24"><b>[preencher]</b><span>lotes no total</span></li>
+        </ul>
+        <dl class="ficha__lista" data-revela="y:30,dur:0.7">
+          <div><dt>Localização</dt><dd>[preencher endereço] · Apucarana, PR</dd></div>
+          <div><dt>Tipo</dt><dd>Condomínio horizontal fechado</dd></div>
+          <div><dt>Incorporação</dt><dd>Chamorro &amp; Cabral Empreendimentos</dd></div>
+          <div><dt>Projeto</dt><dd>Zani.arquitetura</dd></div>
+          <div><dt>Infraestrutura</dt><dd>Road Engenharia</dd></div>
+          <div><dt>Lotes</dt><dd>375 m² e de 450 a 630 m², frente mínima de 15 m</dd></div>
+          <div><dt>Lazer</dt><dd>Piscina aquecida coberta, sauna, espaço fitness, esporte e convivência</dd></div>
+          <div><dt>Showroom</dt><dd>Rua Padre Severino Cerutti, 189 · Vila São José, Apucarana</dd></div>
+        </dl>
+      </section>
+
+      <!-- 8 · Contato -->
+      <section class="contato" id="contato">
+        <div class="contato__texto">
+          <p class="selo-secao" data-revela="y:20,dur:0.6">Visita</p>
+          <h2 data-revela="y:40,dur:0.8">Agende uma <em>visita</em> ao showroom.</h2>
+          <p data-revela="y:30,dur:0.7,atraso:0.1">O showroom fica na Rua Padre Severino Cerutti, 189, na Vila São José, em Apucarana. A equipe apresenta o projeto e os lotes disponíveis. [preencher: dias e horários]</p>
+          <p class="contato__tel" data-revela="y:30,dur:0.7,atraso:0.15"><a href="https://wa.me/5543998440150">(43) 99844-0150</a></p>
+        </div>
+        <form class="form" novalidate data-revela="y:40,dur:0.8,atraso:0.1">
+          <label><span>Nome</span><input name="nome" autocomplete="name" required /></label>
+          <label><span>Telefone</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+          <fieldset>
+            <legend>Lote</legend>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="tipo" checked /><span>375 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="cobertura" /><span>450 a 630 m²</span></label>
+          </fieldset>
+          <button class="botao botao--musgo form__enviar" type="submit">Pedir horário</button>
+          <p class="form__aviso" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__topo">
+        <div class="rodape__marca">
+          <a class="logo logo--musgo" href="#explorador" aria-label="Linaggio, início">Linaggio</a>
+          <p>Condomínio horizontal fechado em Apucarana, com lotes de 375 a 630 m² e um home club. Onde viver tem propósito.</p>
+        </div>
+        <nav class="rodape__colunas" aria-label="Rodapé">
+          <div>
+            <p class="selo-secao">Lotes</p>
+            <a href="#lotes">Lotes de 375 m²</a>
+            <a href="#amplos">Lotes amplos</a>
+            <a href="#explorador">Explorar os lotes</a>
+          </div>
+          <div>
+            <p class="selo-secao">Empreendimento</p>
+            <a href="#predio">O projeto</a>
+            <a href="#lazer">Home Club</a>
+            <a href="#ficha">Ficha técnica</a>
+          </div>
+          <div>
+            <p class="selo-secao">Contato</p>
+            <a href="#contato">Agendar visita</a>
+            <a href="https://wa.me/5543998440150">Comercial (43) 99844-0150</a>
+            <a href="https://wa.me/5543991397720">Raphael Chamorro</a>
+            <a href="https://wa.me/5543999199690">Beto Cabral</a>
+            <a href="https://www.instagram.com/chamorroecabral/">Instagram</a>
+          </div>
+        </nav>
+      </div>
+      <div class="rodape__pe">
+        <p>© 2026 Linaggio Home Club · Chamorro &amp; Cabral Empreendimentos · Projeto Zani.arquitetura</p>
+        <p>Imagens meramente ilustrativas. Registro do empreendimento sob o nº [preencher] no Cartório de Registro de Imóveis de Apucarana. Preços e disponibilidade sujeitos a alteração.</p>
+      </div>
+      <p class="rodape__nome" aria-hidden="true">Linaggio</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
